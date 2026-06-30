@@ -1,0 +1,8 @@
+{
+  "name": "pulsecrm",
+  "version": "1.0.0",
+  "description": "Responsive CRM website UI built with HTML, CSS, and JavaScript",
+  "scripts": {
+    "start": "python3 -m http.server 3000"
+  }
+}

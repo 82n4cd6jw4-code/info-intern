@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>freelancer.co | Customer Relationship Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="loader" class="loader-overlay">
+      <div class="loader-card">
+        <div class="spinner"></div>
+        <p>Preparing your CRM workspace...</p>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <section id="authView" class="auth-shell">
+        <div class="auth-card">
+          <div class="brand-block">
+            <div>
+              <p class="eyebrow">Infobharat Interns</p>
+              <h1>freelancer.co</h1>
+            </div>
+          </div>
+
+          <div class="auth-toggle">
+            <button class="toggle-btn active" data-mode="login">Login</button>
+            <button class="toggle-btn" data-mode="register">Register</button>
+          </div>
+
+          <form id="authForm" class="auth-form">
+            <input id="authName" type="text" placeholder="Full name" hidden />
+            <input id="authEmail" type="email" placeholder="Email address" required />
+            <input id="authPassword" type="password" placeholder="Password" required />
+            <p id="authError" class="form-error"></p>
+            <button class="primary-btn" type="submit">Continue</button>
+          </form>
+
+          <p class="auth-hint">Demo auth is mock-based. Any valid email and a 6+ character password works.</p>
+        </div>
+      </section>
+
+      <div id="mainApp" class="main-app hidden">
+        <aside class="sidebar">
+          <div class="sidebar-brand">
+            <div class="brand-badge">F</div>
+            <div>
+              <h2>freelancer.co</h2>
+              <p>Sales Command Center</p>
+            </div>
+          </div>
+
+          <nav class="nav-links">
+            <button class="nav-link active" data-view="dashboard">Dashboard</button>
+            <button class="nav-link" data-view="customers">Customers</button>
+            <button class="nav-link" data-view="leads">Leads</button>
+            <button class="nav-link" data-view="pipeline">Pipeline</button>
+            <button class="nav-link" data-view="admin">Admin</button>
+          </nav>
+
+          <div class="sidebar-footer">
+            <button id="themeToggle" class="ghost-btn">🌙 Dark mode</button>
+            <button id="logoutBtn" class="ghost-btn">Logout</button>
+          </div>
+        </aside>
+
+        <main class="content-area">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">Welcome back</p>
+              <h3 id="pageTitle">Dashboard Overview</h3>
+            </div>
+            <div class="topbar-actions">
+              <span class="status-pill">Live mock data</span>
+              <button class="ghost-btn mobile-nav">☰</button>
+            </div>
+          </header>
+
+          <section id="dashboardView" class="view active">
+            <div class="hero-card">
+              <div>
+                <p class="eyebrow">Growth Snapshot</p>
+                <h4>Turn every opportunity into measurable momentum.</h4>
+                <p>Monitor your customers, pipeline health, and team activity from a single responsive workspace.</p>
+              </div>
+              <div class="hero-metric">
+                <span>Revenue target</span>
+                <strong>₹1,84,000</strong>
+                <small>+18% vs last month</small>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <article class="metric-card">
+                <p>Total Customers</p>
+                <h4 id="customerCount">0</h4>
+              </article>
+              <article class="metric-card">
+                <p>Total Leads</p>
+                <h4 id="leadCount">0</h4>
+              </article>
+              <article class="metric-card">
+                <p>Revenue</p>
+                <h4>₹1,28,000</h4>
+              </article>
+              <article class="metric-card">
+                <p>Conversion</p>
+                <h4>67%</h4>
+              </article>
+            </div>
+
+            <div class="panel-grid">
+              <article class="panel-card">
+                <div class="panel-header">
+                  <h5>Sales Trend</h5>
+                  <span>Last 6 months</span>
+                </div>
+                <div class="bars">
+                  <div class="bar" style="height: 42%"></div>
+                  <div class="bar" style="height: 68%"></div>
+                  <div class="bar" style="height: 56%"></div>
+                  <div class="bar" style="height: 84%"></div>
+                  <div class="bar" style="height: 76%"></div>
+                  <div class="bar" style="height: 92%"></div>
+                </div>
+              </article>
+              <article class="panel-card">
+                <div class="panel-header">
+                  <h5>Lead Conversion</h5>
+                  <span>Hot leads</span>
+                </div>
+                <div class="ring-card">
+                  <div class="ring-chart">67%</div>
+                  <p>High intent prospects moved to qualified status this week.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section id="customersView" class="view">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Customer management</p>
+                <h4>Client relationships</h4>
+              </div>
+              <button id="addCustomerBtn" class="primary-btn">+ Add customer</button>
+            </div>
+
+            <div class="toolbar">
+              <input id="customerSearch" type="search" placeholder="Search customers" />
+              <select id="customerFilter">
+                <option value="all">All</option>
+                <option value="active">Active</option>
+                <option value="vip">VIP</option>
+                <option value="new">New</option>
+              </select>
+            </div>
+
+            <div class="table-card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Company</th>
+                    <th>Segment</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customerTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="leadsView" class="view">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Lead workflow</p>
+                <h4>Pipeline boards</h4>
+              </div>
+              <span class="status-pill">Drag cards between stages</span>
+            </div>
+            <div id="leadBoard" class="lead-board"></div>
+          </section>
+
+          <section id="pipelineView" class="view">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Sales pipeline</p>
+                <h4>Opportunity overview</h4>
+              </div>
+            </div>
+            <div id="pipelineBoard" class="pipeline-board"></div>
+          </section>
+
+          <section id="adminView" class="view">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Admin panel</p>
+                <h4>Team and activities</h4>
+              </div>
+            </div>
+            <div class="panel-grid">
+              <article class="panel-card">
+                <div class="panel-header">
+                  <h5>User management</h5>
+                  <span>Role-based access</span>
+                </div>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminTableBody"></tbody>
+                </table>
+              </article>
+              <article class="panel-card">
+                <div class="panel-header">
+                  <h5>Activity overview</h5>
+                  <span>Today</span>
+                </div>
+                <ul id="activityList" class="activity-list"></ul>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="customerModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h5 id="modalTitle">Add customer</h5>
+          <button id="closeModalBtn" class="ghost-btn">✕</button>
+        </div>
+        <form id="customerForm" class="stack-form">
+          <input id="customerId" type="hidden" />
+          <input id="customerName" type="text" placeholder="Customer name" required />
+          <input id="customerCompany" type="text" placeholder="Company" required />
+          <input id="customerEmail" type="email" placeholder="Email" required />
+          <select id="customerSegment">
+            <option value="active">Active</option>
+            <option value="vip">VIP</option>
+            <option value="new">New</option>
+          </select>
+          <select id="customerStatus">
+            <option value="active">Active</option>
+            <option value="pending">Pending</option>
+            <option value="won">Won</option>
+          </select>
+          <button class="primary-btn" type="submit">Save customer</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
